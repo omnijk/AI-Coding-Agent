@@ -51,7 +51,9 @@ function AIMessage({ message }: { message: UIMessage }) {
                     {" => "}
                   </Text>
                   <Text color={"yellowBright"} dimColor>
-                    {p.output as string}
+                    {/* 不能再这样直接断言为字符串了，因为调用了外部工具可能返回的不是string */}
+                    {/* {p.output as string}  */}
+                    {typeof p.output==="string"?p.output:JSON.stringify(p.output)} 
                   </Text>
                 </Text>
               );

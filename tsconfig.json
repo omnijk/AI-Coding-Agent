@@ -48,6 +48,8 @@
     "rewriteRelativeImportExtensions": true,
     // 允许json格式的导入
     "resolveJsonModule": true,
+    // 基础配置只做类型检查，不在源码目录落编译产物
+    "noEmit": true,
     // 开启缓存，速度更快
     "composite":true
   },

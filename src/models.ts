@@ -10,7 +10,7 @@ export const ollamaQwen3_4b_instruct_q4_KM: LanguageModel = ollama(
 const zhipuProvider = createOpenAICompatible({
   name:'zhipu',
   baseURL:'https://open.bigmodel.cn/api/coding/pass/v4',
-  apiKey:process.env.ZHIPU_APIKEY as string
+  apiKey:process.env.ZHIPU_API_KEY as string
 })
 
 // 使用线上的大模型
