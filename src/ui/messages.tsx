@@ -4,6 +4,7 @@ import { Box, Text } from "ink";
 import { useSnapshot } from "valtio";
 import { uiStore } from "./ui.store.ts";
 import { Approval } from "./approval.tsx";
+import { Markdown } from "./markdown.tsx";
 
 // 用户输入的对话框，右侧部分
 function UserMessage({ message }: { message: UIMessage }) {
@@ -34,9 +35,9 @@ function AIMessage({ message }: { message: UIMessage }) {
             if (p.type === "text" && p.text.trim()) {
               const isStreaming = p.state === "streaming";
               return (
-                <Text key={index.toString()} dimColor={isStreaming}>
+                <Markdown key={index.toString()} isStreaming={isStreaming}>
                   {p.text}
-                </Text>
+                </Markdown>
               );
             }
 

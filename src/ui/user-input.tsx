@@ -47,6 +47,10 @@ export function UserInput() {
           uiStore.messages.push(uiMessage);
         }
       }
+
+      // token用量使用计算之后的真实数据，而非假数据
+      const {totalTokens} = await result.totalUsage;
+      uiStore.totalUsedTokens = totalTokens??0;
     } finally {
       uiStore.isThinking = false;
     }

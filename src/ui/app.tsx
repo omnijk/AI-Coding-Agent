@@ -12,6 +12,7 @@ import { Usage } from "./usage.tsx";
 import { UserInput } from "./user-input.tsx";
 import { useSnapshot } from "valtio";
 import { uiStore } from "./ui.store.ts";
+import { Markdown } from "./markdown.tsx";
 
 // 这是整个UI的入口文件,主文件main.ts只渲染这一个组件即可
 
