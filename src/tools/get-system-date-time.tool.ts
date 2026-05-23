@@ -1,5 +1,6 @@
 import { tool } from "ai";
 import z from "zod";
+import { agentService } from "../services/agent.service.ts";
 
 export const getSystemDateTimeToolSchema = z.object();
 
@@ -9,6 +10,12 @@ export const getSystemDateTimeTool = tool({
   inputSchema: getSystemDateTimeToolSchema,
   // 定义实际执行函数
   async execute() {
-    return new Date().toLocaleString();
+    // 得到一个布尔类型，代表是否允许调用工具的结果
+    const approved = await agentService.requestTool({toolName:'getSystemDateTime'})
+    if(approved){
+      return new Date().toLocaleString();
+    }else{
+      return `Error: User rejected this tool call.`;
+    }
   },
 });

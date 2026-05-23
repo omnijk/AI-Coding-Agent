@@ -3,6 +3,7 @@ import type { UIMessage } from "ai";
 import { Box, Text } from "ink";
 import { useSnapshot } from "valtio";
 import { uiStore } from "./ui.store.ts";
+import { Approval } from "./approval.tsx";
 
 // 用户输入的对话框，右侧部分
 function UserMessage({ message }: { message: UIMessage }) {
@@ -89,7 +90,11 @@ export function Messages() {
         ) : null,
       )}
 
-      {snap.isThinking && <Thinking />}
+      {snap.isThinking && !snap.approval && <Thinking />}
+      {snap.approval && <Approval />}
     </Box>
   );
+  // thinking组件仅仅在思考过程中渲染
+  // 当AI询问用户是否要可以调用工具时，也不要渲染thinking组件
+  // 将询问工具对话框和AI消息的对话框放在一块，看起来更加美观
 }

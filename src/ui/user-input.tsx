@@ -21,6 +21,7 @@ export function UserInput() {
       uiStore.isThinking = true;
 
       const userMessage: UIMessage = {
+        // 创建一个随机ID
         id: crypto.randomUUID(),
         role: "user",
         parts: [{ type: "text", text: value }],
