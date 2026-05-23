@@ -1,0 +1,14 @@
+{
+    "extends":"./tsconfig.json",
+    // 为什么在已经有tsconfig的情况下，加上了tsbuild的config
+    // tsconfig用于开发环境的编译
+    // 而这个文件专门用于打包
+    // 编译命令是pnpm tsc -b tsconfig.build.json
+    // 之后执行node src/main.js速度更快
+    // 其中-b参数代表增量构建，只构建更改的文件，编译速度更快
+    "CompilerOptions": {
+        "rootDir":"src",
+        "outDir":"dist",
+        "noEmit":false
+    }
+}

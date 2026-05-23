@@ -1,0 +1,12 @@
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+import { ollama } from "ollama-ai-provider-v2";
+// 导出时注意名称符合规范
+export const ollamaQwen3_4b_instruct_q4_KM = ollama("qwen3:4b-instruct-2507-q8_0");
+const zhipuProvider = createOpenAICompatible({
+    name: 'zhipu',
+    baseURL: 'https://open.bigmodel.cn/api/coding/pass/v4',
+    apiKey: process.env.ZHIPU_APIKEY
+});
+// 使用线上的大模型
+export const zhipuGLMModel = zhipuProvider("glm-4-flash");
+//# sourceMappingURL=models.js.map
